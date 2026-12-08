@@ -1,0 +1,310 @@
+{
+  "metadata": {
+    "project": "PlantDoc classifier treatment lookup",
+    "version": "2.0",
+    "language": "en",
+    "design": "Disease-level treatment records are shared by every model class mapped to the same treatment_id.",
+    "model_classes": 27,
+    "treatment_records": 14,
+    "important_limitations": [
+      "The classifier does not include a healthy class.",
+      "A prediction is not a confirmed diagnosis; show confidence and avoid claiming certainty.",
+      "Some model labels are generic and do not identify a pathogen. These map to unspecified_leaf_condition and must not display a made-up cure.",
+      "Existing infected tissue usually cannot be healed; management protects healthy tissue and reduces spread.",
+      "Never recommend vinegar, bleach, salt, household detergent, or improvised pesticide mixtures on leaves.",
+      "For every pesticide, the exact crop, disease, application rate, protective equipment, re-entry interval, and pre-harvest interval must follow the locally registered product label."
+    ]
+  },
+  "treatments": {
+    "apple_scab": {
+      "disease_name": "Apple scab",
+      "type": "fungal",
+      "applies_to": [
+        "Apple Scab Leaf"
+      ],
+      "actions_now": [
+        "Pick up every fallen apple leaf under the tree and put it in household waste; do not leave infected leaves under the canopy.",
+        "Remove badly infected leaves and dead twigs that can be reached without stripping the tree.",
+        "Prune crowded inner branches during the appropriate dormant pruning period so leaves dry faster.",
+        "During the next wet spring growth period, use a fungicide whose label specifically lists apple scab on apple (commonly protectant products such as captan or mancozeb where locally registered). Apply only at the label rate and interval; this protects new leaves, it does not heal spotted leaves."
+      ],
+      "do_not": [
+        "Do not spray vinegar, bleach, dish soap, or concentrated baking soda on leaves."
+      ],
+      "what_to_expect": "Existing scab marks stay visible. Success means fewer new spots and less leaf drop on new growth."
+    },
+    "early_blight": {
+      "disease_name": "Early blight (Alternaria)",
+      "type": "fungal",
+      "applies_to": [
+        "Tomato Early blight leaf",
+        "Potato leaf early blight"
+      ],
+      "actions_now": [
+        "Remove the oldest lower leaves that show distinct brown target-like spots; do not remove more than about one-third of the foliage at one time.",
+        "Put removed leaves in household waste; do not compost diseased leaves in a cool home compost pile.",
+        "Stake or cage tomato plants and remove leaves touching the soil. For potato, keep soil hilled around tubers and remove volunteer potato plants.",
+        "Add clean mulch under tomato plants to reduce soil splash. Water at soil level in the morning; keep leaves dry.",
+        "For ongoing disease, apply a crop-labeled protectant fungicide such as chlorothalonil or mancozeb only if the product label specifically permits that crop and disease. Follow the label's harvest interval and repeat interval; these products protect healthy foliage, not cure existing lesions."
+      ],
+      "do_not": [
+        "Do not use the tomato product on potato unless potato is listed on its label.",
+        "Do not expect existing brown spots to disappear."
+      ],
+      "what_to_expect": "Removed leaves will not regrow. Look for slower appearance of new lesions on upper, newer leaves."
+    },
+    "septoria_leaf_spot": {
+      "disease_name": "Septoria leaf spot",
+      "type": "fungal",
+      "applies_to": [
+        "Tomato Septoria leaf spot"
+      ],
+      "actions_now": [
+        "Remove lower leaves with many small round spots that have pale centers and dark margins; bag them and discard in household waste.",
+        "Disinfect pruning shears between plants with 70% alcohol and let them air-dry; wash hands after handling infected foliage.",
+        "Keep leaves off the soil, add mulch to stop soil splash, and water at the base in the morning.",
+        "If new spots keep appearing, use a tomato-labeled protectant fungicide containing chlorothalonil or mancozeb only where the local product label lists Septoria on tomato. Observe the pre-harvest interval."
+      ],
+      "do_not": [
+        "Do not compost infected foliage in a home compost pile.",
+        "Do not spray vinegar or household cleaners."
+      ],
+      "what_to_expect": "The existing spots remain. Treatment aims to protect clean leaves and slow upward spread."
+    },
+    "bacterial_spot": {
+      "disease_name": "Bacterial leaf spot",
+      "type": "bacterial",
+      "applies_to": [
+        "Tomato leaf bacterial spot",
+        "Bell_pepper leaf spot"
+      ],
+      "actions_now": [
+        "Remove the worst spotted leaves and any badly affected plant debris; bag and discard them.",
+        "Do not prune, tie, or handle plants while leaves are wet. Work on healthy plants first and affected plants last.",
+        "Stop overhead watering and avoid splashing water from plant to plant.",
+        "Disinfect tools between plants with 70% alcohol and let them dry.",
+        "A copper-based bactericide may reduce new infections but will not cure infected leaves; use only a product labeled for the specific crop and bacterial spot. Copper-resistant bacteria are common, so do not rely on copper alone."
+      ],
+      "do_not": [
+        "Do not save seed from infected plants.",
+        "Do not expect copper to reverse existing spots."
+      ],
+      "what_to_expect": "Existing lesions remain. The practical goal is to reduce spread to new leaves and neighboring plants."
+    },
+    "late_blight": {
+      "disease_name": "Late blight (Phytophthora infestans)",
+      "type": "oomycete",
+      "applies_to": [
+        "Potato leaf late blight",
+        "Tomato leaf late blight"
+      ],
+      "actions_now": [
+        "Act immediately: late blight can spread rapidly in cool, wet weather.",
+        "Remove and bag leaves or whole plants with rapidly expanding, water-soaked dark lesions and white growth underneath. For heavily affected plants, remove the whole plant; do not leave infected material beside the crop.",
+        "Do not compost infected tomato or potato plants. Dispose of them according to local waste rules.",
+        "Keep foliage dry: stop overhead irrigation, water at soil level, and avoid working among wet plants.",
+        "Protect remaining healthy foliage with a product specifically labeled for late blight on that crop. Late blight is caused by an oomycete, so use a labeled late-blight product (for example, products containing mandipropamid, cyazofamid, or a locally registered equivalent); follow label rotation, rate, and harvest interval exactly."
+      ],
+      "do_not": [
+        "Do not use an ordinary powdery-mildew spray and assume it controls late blight.",
+        "Do not save seed potatoes from an infected crop."
+      ],
+      "what_to_expect": "There is no way to heal infected tissue. Fast removal and protecting uninfected foliage are the priorities."
+    },
+    "powdery_mildew": {
+      "disease_name": "Powdery mildew",
+      "type": "fungal",
+      "applies_to": [
+        "Squash Powdery mildew leaf"
+      ],
+      "actions_now": [
+        "Remove the most heavily white-coated leaves, but keep enough healthy foliage to protect the fruit.",
+        "Improve spacing and remove weeds or excess growth that trap humid air around the leaves.",
+        "For early or mild infection, use a ready-to-use potassium bicarbonate fungicide labeled for powdery mildew on squash; wet leaf surfaces as directed on its label and repeat only at the label interval.",
+        "If potassium bicarbonate is unavailable, use a sulfur fungicide only if labeled for squash and powdery mildew. Do not apply sulfur in hot weather or close to an oil spray; follow the label's temperature and interval warnings."
+      ],
+      "do_not": [
+        "Do not use vinegar.",
+        "Do not make a strong baking-soda mixture; household baking soda can burn leaves and is less reliable than a labeled potassium-bicarbonate product."
+      ],
+      "what_to_expect": "The white coating may stop spreading, but badly damaged leaves may remain marked."
+    },
+    "tomato_mosaic_virus": {
+      "disease_name": "Tomato mosaic virus (ToMV)",
+      "type": "viral",
+      "applies_to": [
+        "Tomato leaf mosaic virus"
+      ],
+      "actions_now": [
+        "There is no spray or homemade mixture that cures a plant infected with ToMV.",
+        "Remove the confirmed infected tomato plant, including roots where practical, and bag it for disposal; do not compost it.",
+        "Wash hands with soap and water after handling the plant.",
+        "Disinfect reusable tools and stakes with a suitable labeled disinfectant before using them on healthy plants.",
+        "Do not smoke or handle tobacco and then touch tomato plants; tobacco products can carry related virus particles."
+      ],
+      "do_not": [
+        "Do not spray fungicide, vinegar, milk, or insecticide expecting to cure the virus."
+      ],
+      "what_to_expect": "The infected plant will not recover. Removing it helps protect nearby healthy plants."
+    },
+    "tomato_yellow_leaf_curl_virus": {
+      "disease_name": "Tomato yellow leaf curl virus (TYLCV-like class)",
+      "type": "viral",
+      "applies_to": [
+        "Tomato leaf yellow virus"
+      ],
+      "actions_now": [
+        "Remove severely affected, confirmed infected tomato plants and bag them; do not leave them as a source of virus for whiteflies.",
+        "Check the undersides of nearby leaves for tiny white adult whiteflies and immature stages.",
+        "Install insect-proof mesh on nursery openings and use yellow sticky cards to monitor whitefly activity; sticky cards monitor adults but do not control an infestation by themselves.",
+        "Remove weeds and volunteer tomato plants around the crop that can harbor whiteflies or virus.",
+        "If using a whitefly insecticide, choose one labeled for tomato and whitefly locally and rotate mode-of-action groups; spraying an infected plant does not cure its virus."
+      ],
+      "do_not": [
+        "Do not promise that killing whiteflies will cure an already infected plant.",
+        "Do not rely on sticky cards alone."
+      ],
+      "what_to_expect": "The virus cannot be cured in an infected plant. The goal is to reduce new infections."
+    },
+    "tomato_leaf_mold": {
+      "disease_name": "Tomato leaf mold",
+      "type": "fungal",
+      "applies_to": [
+        "Tomato mold leaf"
+      ],
+      "actions_now": [
+        "Remove leaves with extensive yellow patches above and olive-gray fuzzy growth underneath; bag and discard them.",
+        "Increase space between plants and prune excess lower foliage to improve airflow without stripping the plant.",
+        "In a greenhouse, open vents and use a fan to reduce overnight humidity; avoid condensation on leaves.",
+        "Water at the base in the morning and keep foliage dry.",
+        "If new infection continues, use a fungicide specifically labeled for tomato leaf mold and greenhouse/open-field use as applicable; follow the label."
+      ],
+      "do_not": [
+        "Do not spray vinegar or household detergent."
+      ],
+      "what_to_expect": "Damaged leaves remain damaged. Better airflow and removal of infected leaves reduce new infection."
+    },
+    "grape_black_rot": {
+      "disease_name": "Grape black rot",
+      "type": "fungal",
+      "applies_to": [
+        "grape leaf black rot"
+      ],
+      "actions_now": [
+        "Remove every shriveled black 'mummy' berry still hanging on the vine and collect mummies and infected clusters from the ground.",
+        "Prune out dead or infected tendrils and canes during suitable pruning; remove the debris from the vineyard.",
+        "Thin dense canopy growth so leaves and clusters dry quickly after rain.",
+        "Before the next wet infection period, use a grape-labeled protectant fungicide for black rot (commonly mancozeb or captan where locally registered); follow the grape label and pre-harvest interval."
+      ],
+      "do_not": [
+        "Do not leave mummified berries on the vine or ground; they produce spores."
+      ],
+      "what_to_expect": "Existing infected berries and leaf spots cannot be cured. Removing mummies and protecting new growth reduces repeat infection."
+    },
+    "apple_rust": {
+      "disease_name": "Apple rust (rust disease group)",
+      "type": "fungal",
+      "applies_to": [
+        "Apple rust leaf"
+      ],
+      "actions_now": [
+        "Remove badly affected leaves where practical and collect fallen infected leaves.",
+        "Prune crowded branches to improve airflow.",
+        "If rust returns each season, use a fungicide labeled for the confirmed apple rust and apple; sulfur or other rust-labeled protectants may be options where registered. Apply only at label rate and timing."
+      ],
+      "do_not": [
+        "Do not assume every orange leaf spot is the same rust species."
+      ],
+      "what_to_expect": "Existing orange spots will remain; treatment protects uninfected foliage."
+    },
+    "corn_gray_leaf_spot": {
+      "disease_name": "Corn gray leaf spot",
+      "type": "fungal",
+      "applies_to": [
+        "Corn Gray leaf spot"
+      ],
+      "actions_now": [
+        "Scout lower leaves and remove volunteer corn plants around the field.",
+        "After harvest, chop and manage infected corn residue to speed decomposition where practical.",
+        "Rotate out of corn for at least one season where feasible and plant a resistant or tolerant hybrid next time.",
+        "If lesions are moving up the canopy before or around tasseling, use a corn-labeled fungicide only when disease risk justifies it and the label permits gray leaf spot."
+      ],
+      "do_not": [
+        "Do not expect a foliar spray to repair existing lesions."
+      ],
+      "what_to_expect": "The aim is to protect upper leaves and reduce carryover into the next crop."
+    },
+    "corn_rust": {
+      "disease_name": "Corn rust",
+      "type": "fungal",
+      "applies_to": [
+        "Corn rust leaf"
+      ],
+      "actions_now": [
+        "Check whether pustules are spreading onto upper leaves; photograph the pustules and compare with common and southern rust symptoms.",
+        "Plant a resistant or tolerant hybrid in the next crop where available.",
+        "If rust is increasing before grain fill, use only a corn-labeled rust fungicide and follow its timing and harvest restrictions."
+      ],
+      "do_not": [
+        "Do not spray household sulfur or other garden chemicals at improvised rates."
+      ],
+      "what_to_expect": "Existing pustules remain. A correctly timed labeled fungicide may protect healthy leaf area."
+    },
+    "unspecified_leaf_condition": {
+      "disease_name": "Unspecified leaf condition",
+      "type": "unconfirmed",
+      "applies_to": [
+        "Apple leaf",
+        "Bell_pepper leaf",
+        "Blueberry leaf",
+        "Cherry leaf",
+        "Peach leaf",
+        "Raspberry leaf",
+        "Soyabean leaf",
+        "Strawberry leaf",
+        "Tomato leaf",
+        "grape leaf",
+        "Corn leaf blight"
+      ],
+      "actions_now": [
+        "Do not spray a disease treatment based only on this broad class name; it does not identify a specific pathogen.",
+        "Remove only leaves that are fully dead or badly damaged; keep healthy green leaves.",
+        "Take one close photo of the top and underside of an affected leaf and one photo of the whole plant.",
+        "Check the plant for insects, water stress, nutrient symptoms, and spreading spots before choosing a treatment."
+      ],
+      "do_not": [
+        "Do not use vinegar, bleach, salt, concentrated soap, or a random fungicide as a test spray."
+      ],
+      "what_to_expect": "This class is not a disease diagnosis. The app should display 'Cause not identified' rather than invent a cure."
+    }
+  },
+  "class_to_treatment": {
+    "Apple Scab Leaf": "apple_scab",
+    "Apple leaf": "unspecified_leaf_condition",
+    "Apple rust leaf": "apple_rust",
+    "Bell_pepper leaf": "unspecified_leaf_condition",
+    "Bell_pepper leaf spot": "bacterial_spot",
+    "Blueberry leaf": "unspecified_leaf_condition",
+    "Cherry leaf": "unspecified_leaf_condition",
+    "Corn Gray leaf spot": "corn_gray_leaf_spot",
+    "Corn leaf blight": "unspecified_leaf_condition",
+    "Corn rust leaf": "corn_rust",
+    "Peach leaf": "unspecified_leaf_condition",
+    "Potato leaf early blight": "early_blight",
+    "Potato leaf late blight": "late_blight",
+    "Raspberry leaf": "unspecified_leaf_condition",
+    "Soyabean leaf": "unspecified_leaf_condition",
+    "Squash Powdery mildew leaf": "powdery_mildew",
+    "Strawberry leaf": "unspecified_leaf_condition",
+    "Tomato Early blight leaf": "early_blight",
+    "Tomato Septoria leaf spot": "septoria_leaf_spot",
+    "Tomato leaf": "unspecified_leaf_condition",
+    "Tomato leaf bacterial spot": "bacterial_spot",
+    "Tomato leaf late blight": "late_blight",
+    "Tomato leaf mosaic virus": "tomato_mosaic_virus",
+    "Tomato leaf yellow virus": "tomato_yellow_leaf_curl_virus",
+    "Tomato mold leaf": "tomato_leaf_mold",
+    "grape leaf": "unspecified_leaf_condition",
+    "grape leaf black rot": "grape_black_rot"
+  }
+}
